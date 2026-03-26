@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Inscripción</title>
+
+    <!-- Enlace al CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Formulario de Inscripción</h1>
+
+        <form action="#" method="post">
+            <div class="grid">
+                <div class="field">
+                    <label for="tipo_documento">Tipo de Documento</label>
+                    <select id="tipo_documento" name="tipo_documento" required>
+                        <option value="">Seleccione</option>
+                        <option value="cc">Cédula</option>
+                        <option value="ti">Tarjeta de Identidad</option>
+                        <option value="ce">Cédula de Extranjería</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="documento">Número de Documento</label>
+                    <input id="documento" type="text" name="documento" pattern="[0-9]{6,12}" required>
+                    <div class="hint">Solo números (6 a 12 dígitos).</div>
+                </div>
+
+                <div class="field">
+                    <label for="nombres">Nombres</label>
+                    <input id="nombres" type="text" name="nombres" minlength="3" maxlength="64" required>
+                </div>
+
+                <div class="field">
+                    <label for="apellidos">Apellidos</label>
+                    <input id="apellidos" type="text" name="apellidos" minlength="3" maxlength="64" required>
+                </div>
+
+                <div class="field full">
+                    <label for="direccion">Dirección</label>
+                    <input id="direccion" type="text" name="direccion" required>
+                </div>
+
+                <div class="field">
+                    <label for="telefono_fijo">Teléfono Fijo</label>
+                    <input id="telefono_fijo" type="tel" name="telefono_fijo" pattern="[0-9]{7}" required>
+                    <div class="hint">7 dígitos.</div>
+                </div>
+
+                <div class="field">
+                    <label for="celular">Teléfono Celular</label>
+                    <input id="celular" type="tel" name="celular" pattern="[0-9]{10}" required>
+                    <div class="hint">10 dígitos.</div>
+                </div>
+
+                <div class="field full">
+                    <label for="correo">Correo Electrónico</label>
+                    <input id="correo" type="email" name="correo" required>
+                </div>
+
+                <div class="field">
+                    <label for="usuario">Usuario</label>
+                    <input id="usuario" type="text" name="usuario" pattern="[A-Za-z]{3,14}[0-9]{0,2}"
+                        title="Entre 3 y 16 caracteres, letras y hasta dos números al final" required>
+                    <div class="hint">3–14 letras y opcional hasta 2 números al final.</div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input id="password" type="password" name="password"
+                        pattern="(?=.*[A-Z])(?=(?:.*[a-z]){2,})(?=(?:.*[0-9]){5,})[A-Za-z0-9!?\-+/&$]{16}"
+                        title="Debe tener 16 caracteres, 1 mayúscula, 2 minúsculas, 5 números y símbolos !?-+/&$"
+                        required>
+                    <div class="hint">16 chars: 1 mayúscula, 2 minúsculas, 5 números + símbolos permitidos.</div>
+                </div>
+
+                <div class="field">
+                    <label for="fecha">Fecha de Inscripción</label>
+                    <input id="fecha" type="date" name="fecha" min="2026-02-15" max="2026-03-10" required>
+                </div>
+
+                <div class="field full">
+                    <label>Hobbies</label>
+                    <div class="hobbies">
+                        <label class="hobby"><input type="checkbox" name="hobbies" value="deporte"> Deporte</label>
+                        <label class="hobby"><input type="checkbox" name="hobbies" value="musica"> Música</label>
+                        <label class="hobby"><input type="checkbox" name="hobbies" value="lectura"> Lectura</label>
+                        <label class="hobby"><input type="checkbox" name="hobbies" value="videojuegos">
+                            Videojuegos</label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label for="comentarios">Comentarios</label>
+                    <textarea id="comentarios" name="comentarios" rows="5" cols="40"></textarea>
+                </div>
+            </div>
+
+            <div class="actions">
+                <input class="btn btn-ghost" type="reset" value="Limpiar">
+                <input class="btn btn-primary" type="submit" value="Enviar">
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
